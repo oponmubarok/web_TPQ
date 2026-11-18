@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Dashboard | TPQ AT Thowalib </title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span class="logo">☪</span>
+            <div>
+                <b>TPQ AT Thowalib</b><small>Manajemen Santri</small>
+            </div>
+            </div>
+            <nav>
+                <a class="active" href="index.html">▦ Dashboard</a>
+                <a class="" href="santri.html">♙ Data Santri</a>
+                <a class="" href="absensi.html">✓ Absensi</a>
+                <a class="" href="bacaan.html">▤ Bacaan & Hafalan</a>
+                <a class="" href="rapor.html">▧ Rapor Santri</a>
+            </nav>
+                <p class="quote">📖<br>Belajar Al-Qur’an dengan sabar dan istiqamah.</p>
+                <small class="sidefoot">Website demo mahasiswa</small></aside>
+<main>
+    <header class="topbar">
+        <button id="menuToggle" class="hamb">☰</button>
+        <div>
+            <small>SISTEM INFORMASI TPQ</small>
+            <h1>Dashboard</h1>
+        </div>
+        <div class="user"><span>UA</span>
+            <div>
+                <b>Ustaz</b>
+                <small>Pengajar</small>
+            </div>
+        </div>
+        </header><div class="content">
+        <section class="welcome"><small>TAHUN AJARAN 2026/2027</small>
+        <h2>Assalamu’alaikum, Ustaz👋</h2>
+        <p>Pantau kehadiran, bacaan, dan perkembangan hafalan santri.</p>
+    </section>
+    <h2>Ringkasan TPQ</h2>
+    <div class="stats">
+        <article><span>Total Santri</span><b id="totalSantri">-</b></article>
+        <article><span>Hadir Hari Ini</span><b id="hadirHariIni">-</b></article>
+        <article><span>Setoran Hari Ini</span><b id="totalProgress">-</b></article>
+        <article><span>Perlu Muraja’ah</span><b id="needsReview">-</b></article>
+    </div>
+    <div class="grid">
+        <section class="panel"><h3>Perkembangan Setoran</h3>
+            <div class="bars"></div>
+            <div class="bar-labels">
+                <span>Sen</span>
+                <span>Sel</span>
+                <span>Rab</span>
+                <span>Kam</span>
+                <span>Jum</span>
+                <span>Sab</span>
+            </div>
+        </section>
+        <section class="panel">
+            <h3>Perlu Perhatian</h3>
+             <div id="perhatian"></div>
+            <a href="bacaan.html">Lihat catatan →</a>
+        </section>
+    </div>
+<section class="panel">
+    <h3>Setoran Terbaru</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Santri</th>
+                    <th>Jenis</th>
+                    <th>Surah / Ayat</th>
+                    <th>Hasil</th>
+                </tr>
+            </thead>
+            <tbody id="recentRows">     
+            </tbody>
+        </table>
+    </div>
+</section>
+<footer>© 2026 TPQ AT Thowalib</footer>
+</div>
+</main>
+<div id="toast" class="toast">
+
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>

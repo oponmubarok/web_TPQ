@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Masuk | TPQ AT Thowalib</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display:grid; place-items:center; min-height:100vh; padding:20px; }
+        .login { width:100%; max-width:380px; padding:32px; background:white; border:1px solid var(--line); border-radius:16px; }
+        .login .logo { margin:0 auto 14px; }
+        .login h1 { margin:0 0 4px; text-align:center; font:800 20px 'Plus Jakarta Sans'; }
+        .login p { margin:0 0 20px; text-align:center; color:var(--muted); }
+        .login label { display:block; margin-bottom:14px; font-weight:600; }
+        .login input { display:block; width:100%; margin-top:6px; padding:11px 12px; border:1px solid var(--line); border-radius:9px; }
+        .login .btn { width:100%; margin-top:6px; }
+        #pesan { min-height:20px; margin-top:12px; color:#b3261e; text-align:center; font-size:13px; }
+    </style>
+</head>
+<body>
+    <form class="login" id="formMasuk">
+        <span class="logo">☪</span>
+        <h1>Masuk Ustaz</h1>
+        <p>Sistem Informasi TPQ</p>
+        <label>Email<input id="email" type="email" required autocomplete="username" placeholder="ustaz@contoh.com"></label>
+        <label>Kata sandi<input id="sandi" type="password" required autocomplete="current-password"></label>
+        <button class="btn" id="tombol">Masuk</button>
+        <div id="pesan"></div>
+    </form>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const C = window.TPQ_CONFIG || {};
+        const terisi = C.SUPABASE_URL && !C.SUPABASE_URL.includes('XXXX') &&
+                       C.SUPABASE_ANON_KEY && !C.SUPABASE_ANON_KEY.startsWith('ISI');
+        const sb = terisi && window.supabase ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
+        const pesan = document.getElementById('pesan');
+
+        if (!sb) {
+            pesan.textContent = 'Isi SUPABASE_URL dan SUPABASE_ANON_KEY di config.js terlebih dahulu.';
+        } else {
+            sb.auth.getSession().then(({ data }) => { if (data.session) location.replace('index.html'); });
+        }
+
+        document.getElementById('formMasuk').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!sb) return;
+
+            const tombol = document.getElementById('tombol');
+            tombol.disabled = true;
+            pesan.textContent = '';
+
+            const { error } = await sb.auth.signInWithPassword({
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('sandi').value
+            });
+
+            if (error) {
+                pesan.textContent = error.message.includes('Invalid login')
+                    ? 'Email atau kata sandi salah.' : error.message;
+                tombol.disabled = false;
+                return;
+            }
+
+            location.replace('index.html');
+        });
+    </script>
+</body>
+</html>

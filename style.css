@@ -1,0 +1,830 @@
+
+/* ========================================
+   1. IMPORT FONT
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+
+/* ========================================
+   2. ROOT & RESET
+======================================== */
+
+:root {
+    --green: #176b4d;
+    --dark: #124c38;
+    --soft: #e8f5ee;
+    --ink: #203128;
+    --muted: #7d8981;
+    --line: #e6ede7;
+    --bg: #f7f9f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+
+/* ========================================
+   3. SIDEBAR
+======================================== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 245px;
+    padding: 25px 17px;
+
+    background: white;
+    border-right: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 0 8px 30px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 13px;
+    background: var(--green);
+    color: white;
+
+    font-size: 25px;
+}
+
+.brand b {
+    display: block;
+    font: 800 15px 'Plus Jakarta Sans';
+}
+
+.brand small,
+.user small {
+    display: block;
+    margin-top: 4px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    padding: 13px 14px;
+
+    border-radius: 9px;
+    color: #68776e;
+    font-weight: 600;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--soft);
+    color: var(--green);
+}
+
+.quote {
+    margin-top: auto;
+    padding: 16px;
+
+    border-radius: 12px;
+    background: #f2f7f3;
+    color: #65766b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sidefoot {
+    padding-top: 15px;
+
+    color: #a1aaa4;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* ========================================
+   4. MAIN CONTENT & TOPBAR
+======================================== */
+
+main {
+    min-height: 100vh;
+    margin-left: 245px;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    height: 88px;
+    padding: 0 32px;
+
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.topbar > div:first-of-type small {
+    color: #89958d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.topbar h1 {
+    margin: 4px 0;
+    font: 800 22px 'Plus Jakarta Sans';
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-left: auto;
+}
+
+.user > span {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: #dcefe3;
+    color: var(--green);
+
+    font-weight: 800;
+}
+
+.user b {
+    font-size: 12px;
+}
+
+.hamb {
+    display: none;
+
+    border: 0;
+    background: transparent;
+
+    font-size: 22px;
+}
+
+.content {
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px 32px;
+}
+
+
+/* ========================================
+   5. WELCOME SECTION
+======================================== */
+
+.welcome {
+    margin-bottom: 27px;
+    padding: 28px 30px;
+
+    border-radius: 16px;
+    background: linear-gradient(110deg, #145d43, #24815a);
+    color: white;
+}
+
+.welcome small {
+    color: #d8eee2;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+.welcome h2 {
+    margin: 14px 0 8px;
+    font: 800 22px 'Plus Jakarta Sans';
+}
+
+.welcome p {
+    margin: 0;
+    color: #d8eee2;
+}
+
+
+/* ========================================
+   6. HEADINGS & PARAGRAPHS
+======================================== */
+
+.content > h2,
+.page-heading h2 {
+    margin: 0 0 7px;
+    font: 800 19px 'Plus Jakarta Sans';
+}
+
+.content > p,
+.page-heading p {
+    margin: 0 0 18px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.panel h3 {
+    margin: 0 0 16px;
+    font: 700 14px 'Plus Jakarta Sans';
+}
+
+.panel p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.panel small {
+    color: var(--muted);
+}
+
+
+/* ========================================
+   7. STATISTICS CARDS
+======================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+
+    margin: 15px 0;
+}
+
+.stats article,
+.panel {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 6px 25px #193e2908;
+}
+
+.stats article {
+    padding: 19px;
+}
+
+.stats span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stats b {
+    display: block;
+    margin-top: 9px;
+
+    font: 800 25px 'Plus Jakarta Sans';
+}
+
+
+/* ========================================
+   8. GRID & PANELS
+======================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+
+    margin-top: 16px;
+}
+
+.panel {
+    min-width: 0;
+    margin-top: 17px;
+    padding: 21px;
+}
+
+.grid .panel {
+    margin: 0;
+}
+
+
+/* ========================================
+   9. BAR CHART
+======================================== */
+
+.bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+
+    height: 155px;
+    padding: 10px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.bars i {
+    width: 9%;
+    max-width: 40px;
+    padding-top: 5px;
+
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(#56b98a, #176b4d);
+    color: white;
+
+    font-size: 10px;
+    font-style: normal;
+    text-align: center;
+}
+
+.bar-labels {
+    display: flex;
+    justify-content: space-around;
+
+    padding-top: 8px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* ========================================
+   10. PAGE HEADING
+======================================== */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   11. BUTTONS
+======================================== */
+
+.btn {
+    padding: 11px 14px;
+
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: white;
+
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn:hover {
+    background: var(--dark);
+}
+
+.btn.light {
+    background: #eef3ef;
+    color: #526157;
+}
+
+td .btn {
+    padding: 7px 9px;
+    font-size: 10px;
+}
+
+
+/* ========================================
+   12. TOOLBAR & FORM INPUTS
+======================================== */
+
+.toolbar {
+    display: flex;
+    gap: 9px;
+
+    margin: 15px 0;
+}
+
+.toolbar input {
+    flex: 1;
+}
+
+.toolbar input,
+.toolbar select,
+.filters input,
+.filters select,
+input,
+select,
+textarea {
+    min-width: 0;
+    padding: 10px 11px;
+
+    outline: none;
+    border: 1px solid #dfe7e0;
+    border-radius: 8px;
+    background: white;
+}
+
+.toolbar input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #69a988;
+}
+
+
+/* ========================================
+   13. FILTERS
+======================================== */
+
+.filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filters label {
+    display: grid;
+    flex: 1;
+    gap: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   14. TABLE
+======================================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: #fafcfa;
+    color: #859188;
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+th,
+td {
+    padding: 13px 11px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+td {
+    color: #56645b;
+    font-size: 11px;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* ========================================
+   15. MODAL
+======================================== */
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    display: grid;
+    place-items: center;
+
+    padding: 18px;
+
+    background: #102d20a6;
+}
+
+.modal-card {
+    position: relative;
+
+    display: grid;
+    gap: 13px;
+
+    width: min(100%, 500px);
+    max-height: 92vh;
+    overflow: auto;
+    padding: 25px;
+
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 20px 70px #0003;
+}
+
+.modal-card h2 {
+    margin: 0 0 5px;
+    font: 800 18px 'Plus Jakarta Sans';
+}
+
+.modal-card label {
+    display: grid;
+    gap: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    width: 30px;
+    height: 30px;
+
+    border: 0;
+    border-radius: 8px;
+    background: #eef3ef;
+
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+
+/* ========================================
+   16. TOAST NOTIFICATION
+======================================== */
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 80;
+
+    padding: 13px 17px;
+
+    border-radius: 9px;
+    background: #174a34;
+    color: white;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: 0.2s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   17. REPORT
+======================================== */
+
+.report .empty {
+    padding: 55px 10px;
+
+    color: var(--muted);
+    text-align: center;
+}
+
+.report .empty h3 {
+    color: var(--ink);
+}
+
+.report-head {
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--line);
+
+    text-align: center;
+}
+
+.report-head h2 {
+    font: 800 20px 'Plus Jakarta Sans';
+}
+
+.report-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+.report-metrics div {
+    padding: 15px;
+
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #f6faf7;
+}
+
+.report-metrics b {
+    display: block;
+    font-size: 22px;
+}
+
+.report-metrics span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ========================================
+   18. FOOTER
+======================================== */
+
+footer {
+    padding: 28px 0 5px;
+
+    color: #9aa49d;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* ========================================
+   19. RESPONSIVE: TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 215px;
+    }
+
+    main {
+        margin-left: 215px;
+    }
+
+    .content {
+        padding: 23px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   20. RESPONSIVE: MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 245px;
+        transform: translateX(-100%);
+        transition: 0.2s;
+        box-shadow: none;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 8px 0 28px #0002;
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        height: 76px;
+        padding: 0 15px;
+    }
+
+    .hamb {
+        display: block;
+    }
+
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .user div {
+        display: none;
+    }
+
+    .content {
+        padding: 18px 13px;
+    }
+
+    .welcome {
+        padding: 23px 19px;
+    }
+
+    .welcome h2 {
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .welcome p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stats article {
+        padding: 14px;
+    }
+
+    .stats b {
+        font-size: 22px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .toolbar > * {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .filters {
+        align-items: stretch;
+    }
+
+    .filters > * {
+        width: 100%;
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+}

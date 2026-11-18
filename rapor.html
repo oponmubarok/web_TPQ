@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Rapor Santri | TPQ AT Thowalib</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span class="logo">☪</span>
+            <div>
+                <b>TPQ AT Thowalib</b>
+                <small>Manajemen Santri</small>
+            </div>
+        </div><nav><a class="" href="index.html">▦ Dashboard</a><a class="" href="santri.html">♙ Data Santri</a>
+                <a class="" href="absensi.html">✓ Absensi</a><a class="" href="bacaan.html">▤ Bacaan & Hafalan</a><a class="active" href="rapor.html">▧ Rapor Santri</a></nav><p class="quote">📖<br>Belajar Al-Qur’an dengan sabar dan istiqamah.</p><small class="sidefoot">Website demo mahasiswa</small></aside>
+<main>
+    <header class="topbar">
+        <button id="menuToggle" class="hamb">☰</button>
+        <div>
+            <small>SISTEM INFORMASI TPQ</small>
+            <h1>Rapor Santri</h1>
+        </div>
+        <div class="user"><span>UA</span>
+            <div>
+                <b>Ustaz</b>
+                <small>Pengajar</small>
+            </div>
+        </div>
+    </header><div class="content">
+        <h2>Laporan Perkembangan Santri</h2>
+        <p>Pilih santri dan periode untuk melihat ringkasan belajarnya.</p><section class="panel"><div class="filters">
+            <label>Pilih santri<select id="reportStudent"></select></label>
+            <label>Bulan laporan<input id="reportMonth" type="month"></label>
+            <button class="btn" id="showReport">Tampilkan Rapor</button>
+            <button class="btn light" id="printReport">Halaman Cetak / PDF</button>
+            <button class="btn" id="sendWa">Kirim Ringkasan ke WhatsApp</button>
+        </div>
+    </section>
+    <section class="panel report" id="reportContent">
+        <div class="empty">
+            <h3>Rapor Santri</h3>
+            <p>Pilih santri lalu klik “Tampilkan Rapor”.</p>
+        </div>
+    </section>
+<footer>© 2026 TPQ AT Thowalib</footer>
+</div>
+</main>
+<div id="toast" class="toast">
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>

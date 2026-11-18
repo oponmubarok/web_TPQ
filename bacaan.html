@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Bacaan & Hafalan | TPQ AT Thowalib</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="logo">☪</span>
+                <div><b>TPQ AT Thowalib</b><small>Manajemen Santri</small>
+                </div>
+            </div>
+            <nav>
+                <a class="" href="index.html">▦ Dashboard</a>
+                <a class="" href="santri.html">♙ Data Santri</a>
+                <a class="" href="absensi.html">✓ Absensi</a>
+                <a class="active" href="bacaan.html">▤ Bacaan & Hafalan</a>
+                <a class="" href="rapor.html">▧ Rapor Santri</a>
+            </nav>
+            <p class="quote">📖<br>Belajar Al-Qur’an dengan sabar dan istiqamah.</p>
+            <small class="sidefoot">Website demo mahasiswa</small>
+        </aside>
+    <main>
+        <header class="topbar">
+            <button id="menuToggle" class="hamb">☰</button>
+            <div><small>SISTEM INFORMASI TPQ</small>
+                <h1>Bacaan & Hafalan</h1>
+            </div>
+            <div class="user">
+                <span>UA</span>
+                <div>
+                    <b>Ustaz</b>
+                    <small>Pengajar</small>
+                </div>
+            </div>
+        </header>
+        <div class="content">
+    <div class="page-heading">
+        <div>
+            <h2>Catatan Perkembangan</h2>
+            <p>Catat bacaan harian dan setoran hafalan santri.</p>
+        </div>
+        <button class="btn" id="addProgress">＋ Catat Progres</button>
+    </div>
+    <div class="toolbar">
+        <input id="progressSearch" type="search" placeholder="Cari nama santri atau surah...">
+        <select id="kindFilter">
+            <option value="">Semua jenis</option>
+            <option>Bacaan</option>
+            <option>Hafalan</option>
+        </select>
+        <select id="resultFilter">
+            <option value="">Semua hasil</option>
+            <option>Lancar</option>
+            <option>Cukup</option>
+            <option>Perlu Diulang</option>
+        </select>
+    </div>
+    <section class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Santri</th>
+                        <th>Jenis</th>
+                        <th>Surah / Ayat</th>
+                        <th>Hasil</th>
+                        <th>Catatan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="progressRows">
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <div class="modal" id="progressModal" hidden>
+        <form class="modal-card" id="progressForm">
+            <button type="button" class="close" id="closeProgress">×</button>
+            <h2>Catat Progres</h2>
+            <label>Tanggal<input id="progressDate" type="date" required></label>
+            <label>Nama santri<select id="progressStudent" required></select></label>
+            <label>Jenis catatan<select id="progressKind">
+                <option>Bacaan</option>
+                <option>Hafalan</option></select>
+            </label>
+            <label>Nama surah<input id="progressSurah" required placeholder="Contoh: Al-Fatihah">
+            </label>
+            <div class="two">
+                <label>Ayat mulai<input id="verseStart" type="number" min="1" required>
+                </label>
+                <label>Ayat selesai<input id="verseEnd" type="number" min="1" required></label>
+            </div>
+            <label>Hasil<select id="progressResult">
+                <option>Lancar</option>
+                <option>Cukup</option>
+                <option>Perlu Diulang</option>
+            </select>
+        </label>
+        <label>Catatan<textarea id="progressNote" rows="3" placeholder="Catatan ustaz/ustazah"></textarea></label>
+        <div class="actions"><button type="button" class="btn light" id="cancelProgress">Batal</button>
+            <button class="btn">Simpan Progres</button>
+        </div>
+    </form>
+</div>
+<footer>© 2026 TPQ AT Thowalib</footer>
+</div>
+</main>
+<div id="toast" class="toast">
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
