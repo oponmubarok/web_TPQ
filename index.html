@@ -1,96 +1,239 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Dashboard | TPQ AT Thowalib </title>
-        <link rel="stylesheet" href="style.css">
-    </head>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kasir Toko Sayur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
 <body>
-    <aside class="sidebar" id="sidebar">
-        <div class="brand">
-            <span class="logo">☪</span>
-            <div>
-                <b>TPQ AT Thowalib</b><small>Manajemen Santri</small>
-            </div>
-            </div>
-            <nav>
-                <a class="active" href="index.html">▦ Dashboard</a>
-                <a class="" href="santri.html">♙ Data Santri</a>
-                <a class="" href="absensi.html">✓ Absensi</a>
-                <a class="" href="bacaan.html">▤ Bacaan & Hafalan</a>
-                <a class="" href="rapor.html">▧ Rapor Santri</a>
-            </nav>
-                <p class="quote">📖<br>Belajar Al-Qur’an dengan sabar dan istiqamah.</p>
-                <small class="sidefoot">Website demo mahasiswa</small></aside>
-<main>
-    <header class="topbar">
-        <button id="menuToggle" class="hamb">☰</button>
-        <div>
-            <small>SISTEM INFORMASI TPQ</small>
-            <h1>Dashboard</h1>
-        </div>
-        <div class="user"><span>UA</span>
-            <div>
-                <b>Ustaz</b>
-                <small>Pengajar</small>
-            </div>
-        </div>
-        </header><div class="content">
-        <section class="welcome"><small>TAHUN AJARAN 2026/2027</small>
-        <h2>Assalamu’alaikum, Ustaz👋</h2>
-        <p>Pantau kehadiran, bacaan, dan perkembangan hafalan santri.</p>
-    </section>
-    <h2>Ringkasan TPQ</h2>
-    <div class="stats">
-        <article><span>Total Santri</span><b id="totalSantri">-</b></article>
-        <article><span>Hadir Hari Ini</span><b id="hadirHariIni">-</b></article>
-        <article><span>Setoran Hari Ini</span><b id="totalProgress">-</b></article>
-        <article><span>Perlu Muraja’ah</span><b id="needsReview">-</b></article>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🥬 Kasir Toko Sayur</h1>
     </div>
-    <div class="grid">
-        <section class="panel"><h3>Perkembangan Setoran</h3>
-            <div class="bars"></div>
-            <div class="bar-labels">
-                <span>Sen</span>
-                <span>Sel</span>
-                <span>Rab</span>
-                <span>Kam</span>
-                <span>Jum</span>
-                <span>Sab</span>
+
+    <div class="nav">
+        <a href="index.html">Kasir</a>
+        <a href="produk.html">Data Sayur</a>
+        <a href="riwayat.html">Riwayat Transaksi</a>
+    </div>
+
+    <div class="card">
+
+        <h2>Transaksi Baru</h2>
+
+        <div id="pesan" class="alert alert-danger" style="display:none"></div>
+
+        <form id="form-kasir">
+
+            <label>Nama Kasir</label>
+
+            <input type="text" id="nama_kasir" placeholder="Nama kasir yang bertugas" required>
+
+            <table id="tabel-belanja">
+
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th width="120">Jumlah</th>
+                        <th width="150">Harga</th>
+                        <th width="150">Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody id="keranjang"></tbody>
+
+            </table>
+
+            <br>
+
+            <button type="button" class="btn btn-secondary" onclick="tambahBaris()">
+                + Tambah Sayur
+            </button>
+
+            <div class="total">
+                Total:
+                <span id="total">Rp 0</span>
             </div>
-        </section>
-        <section class="panel">
-            <h3>Perlu Perhatian</h3>
-             <div id="perhatian"></div>
-            <a href="bacaan.html">Lihat catatan →</a>
-        </section>
+
+            <label>Uang Bayar</label>
+
+            <input type="number" id="bayar" min="0" required oninput="hitungKembalian()">
+
+            <div class="total">
+                Kembalian:
+                <span id="kembalian">Rp 0</span>
+            </div>
+
+            <br>
+
+            <button type="submit" id="tombol-simpan" class="btn btn-primary">
+                Simpan Transaksi
+            </button>
+
+        </form>
+
     </div>
-<section class="panel">
-    <h3>Setoran Terbaru</h3>
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Santri</th>
-                    <th>Jenis</th>
-                    <th>Surah / Ayat</th>
-                    <th>Hasil</th>
-                </tr>
-            </thead>
-            <tbody id="recentRows">     
-            </tbody>
-        </table>
-    </div>
-</section>
-<footer>© 2026 TPQ AT Thowalib</footer>
-</div>
-</main>
-<div id="toast" class="toast">
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
+<script>
+
+var daftarProduk = [];
+var totalBelanja = 0;
+
+// ambil data sayur yang stoknya masih ada
+async function muatProduk() {
+
+    var hasil = await db
+        .from("produk")
+        .select("*")
+        .gt("stok", 0)
+        .order("nama_produk");
+
+    if (hasil.error) {
+        tampilPesan(hasil.error.message);
+        return;
+    }
+
+    daftarProduk = hasil.data;
+
+    tambahBaris();
+}
+
+function tampilPesan(teks) {
+    var kotak = document.getElementById("pesan");
+    kotak.innerText = teks;
+    kotak.style.display = "block";
+}
+
+// tambah 1 baris belanja
+function tambahBaris() {
+
+    var opsi = '<option value="">-- Pilih Sayur --</option>';
+
+    for (var i = 0; i < daftarProduk.length; i++) {
+        var p = daftarProduk[i];
+        opsi += '<option value="' + p.id + '">'
+              + esc(p.nama_produk) + ' - ' + rupiah(p.harga)
+              + ' (stok ' + p.stok + ')</option>';
+    }
+
+    var baris = document.createElement("tr");
+
+    baris.innerHTML =
+        '<td><select class="produk" onchange="hitung()">' + opsi + '</select></td>' +
+        '<td><input type="number" class="jumlah" min="1" value="1" oninput="hitung()"></td>' +
+        '<td class="harga">Rp 0</td>' +
+        '<td class="subtotal">Rp 0</td>';
+
+    document.getElementById("keranjang").appendChild(baris);
+}
+
+// hitung harga, subtotal, dan total
+function hitung() {
+
+    var baris = document.querySelectorAll("#keranjang tr");
+    var total = 0;
+
+    baris.forEach(function (tr) {
+
+        var idProduk = tr.querySelector(".produk").value;
+        var qty = Number(tr.querySelector(".jumlah").value || 0);
+        var harga = 0;
+
+        for (var i = 0; i < daftarProduk.length; i++) {
+            if (String(daftarProduk[i].id) === idProduk) {
+                harga = Number(daftarProduk[i].harga);
+            }
+        }
+
+        var subtotal = harga * qty;
+
+        tr.querySelector(".harga").innerText = rupiah(harga);
+        tr.querySelector(".subtotal").innerText = rupiah(subtotal);
+
+        total += subtotal;
+    });
+
+    totalBelanja = total;
+    document.getElementById("total").innerText = rupiah(total);
+
+    hitungKembalian();
+}
+
+function hitungKembalian() {
+
+    var bayar = Number(document.getElementById("bayar").value || 0);
+    var kembalian = bayar - totalBelanja;
+
+    if (kembalian < 0) {
+        kembalian = 0;
+    }
+
+    document.getElementById("kembalian").innerText = rupiah(kembalian);
+}
+
+// saat tombol Simpan Transaksi ditekan
+document.getElementById("form-kasir").addEventListener("submit", async function (e) {
+
+    e.preventDefault();
+
+    var bayar = Number(document.getElementById("bayar").value);
+    var namaKasir = document.getElementById("nama_kasir").value.trim();
+    var baris = document.querySelectorAll("#keranjang tr");
+    var items = [];
+
+    baris.forEach(function (tr) {
+        var idProduk = tr.querySelector(".produk").value;
+        var qty = Number(tr.querySelector(".jumlah").value);
+
+        if (idProduk && qty > 0) {
+            items.push({ produk_id: Number(idProduk), jumlah: qty });
+        }
+    });
+
+    if (items.length === 0) {
+        tampilPesan("Pilih minimal satu sayur.");
+        return;
+    }
+
+    var tombol = document.getElementById("tombol-simpan");
+    tombol.disabled = true;
+    tombol.innerText = "Menyimpan...";
+
+    // semua proses simpan (cek stok, detail, kurangi stok) ada di fungsi database
+    // simpan nama kasir di browser supaya tidak perlu diketik lagi
+    localStorage.setItem("nama_kasir", namaKasir);
+
+    var hasil = await db.rpc("simpan_transaksi", {
+        p_items: items,
+        p_bayar: bayar,
+        p_kasir: namaKasir
+    });
+
+    if (hasil.error) {
+        // gagal -> semua perubahan di database otomatis dibatalkan (rollback)
+        tampilPesan(hasil.error.message);
+        tombol.disabled = false;
+        tombol.innerText = "Simpan Transaksi";
+        return;
+    }
+
+    window.location.href = "detail.html?id=" + hasil.data + "&sukses=1";
+});
+
+// isi nama kasir otomatis dengan nama terakhir yang dipakai
+document.getElementById("nama_kasir").value = localStorage.getItem("nama_kasir") || "";
+
+muatProduk();
+
+</script>
+
 </body>
 </html>
